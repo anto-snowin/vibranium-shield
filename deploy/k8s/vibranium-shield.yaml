@@ -1,0 +1,85 @@
+# Before applying: push the image and set its name below, then create the secret:
+#   kubectl create secret generic vibranium-shield \
+#     --from-literal=VSHIELD_API_TOKEN="$(openssl rand -hex 32)" --from-literal=NEBIUS_API_KEY=...
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vibranium-shield
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vibranium-shield
+spec:
+  replicas: 1 # the audit trail is a SQLite file, so run one copy
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: vibranium-shield
+  template:
+    metadata:
+      labels:
+        app: vibranium-shield
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: server
+          image: registry.example.com/vibranium-shield:0.1.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: vibranium-shield
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: vibranium-shield
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vibranium-shield
+spec:
+  selector:
+    app: vibranium-shield
+  ports:
+    - port: 80
+      targetPort: 8000

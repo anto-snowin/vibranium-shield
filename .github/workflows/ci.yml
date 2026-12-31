@@ -1,0 +1,53 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        suite: [scanners, remediation, reports, api]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest tests/test_${{ matrix.suite }}.py
+
+  self-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: Scan this repository's own files
+        run: |
+          vshield scan Dockerfile --fail-on low
+          vshield scan deploy --fail-on low
+          mkdir -p "$RUNNER_TEMP/self" && cp -r .github "$RUNNER_TEMP/self/"
+          vshield scan "$RUNNER_TEMP/self" --fail-on low
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t vibranium-shield .
+      - name: Check that the server starts as a non-root user
+        run: |
+          docker run -d --name vs -e VSHIELD_API_TOKEN=ci -p 8000:8000 vibranium-shield
+          for i in $(seq 20); do curl -fs localhost:8000/api/health && break; sleep 1; done
+          curl -fs localhost:8000/api/health
+          test "$(docker exec vs id -u)" = 10001
+          curl -fs -H "Authorization: Bearer ci" localhost:8000/api/runs
