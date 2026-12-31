@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 from io import StringIO
+from itertools import islice
 from pathlib import PurePosixPath
 from typing import Any
 
@@ -23,7 +24,7 @@ _POD_SPEC_PATH = {
     },
 }
 _UNTRUSTED = re.compile(
-    r"\$\{\{[^}]*github\.(?:head_ref|event\.(?:issue|pull_request|comment|review|discussion|head_commit"
+    r"\$\{\{[^}]{0,200}github\.(?:head_ref|event\.(?:issue|pull_request|comment|review|discussion|head_commit"
     r"|review_comment|pages|commits)[\w.*\[\]-]*\.(?:title|body|message|ref|label|name|email|page_name))\b[^}]*\}\}"
 )
 _PR_HEAD = re.compile(r"github\.(?:head_ref|event\.pull_request\.head\.)|refs/pull/")
@@ -180,15 +181,20 @@ def _actions(path: str, doc: dict) -> Iterator[Finding]:
 _TASK_LISTS = ("tasks", "pre_tasks", "post_tasks", "handlers", "block", "rescue", "always")
 
 
-def tasks(node: Any, prefix: str = "") -> Iterator[tuple[str, dict]]:
+def tasks(node: Any) -> Iterator[tuple[str, dict]]:
     """Every task in a playbook or task file, with a stable name."""
+    # The cap stops YAML aliases from expanding a small file into billions of tasks.
+    return islice(_tasks(node), 10_000)
+
+
+def _tasks(node: Any, prefix: str = "") -> Iterator[tuple[str, dict]]:
     for i, item in enumerate(node or []):
         if not isinstance(item, dict):
             continue
         name = f"{prefix}{item.get('name', i)}"
         nested = [k for k in _TASK_LISTS if isinstance(item.get(k), list)]
         for key in nested:
-            yield from tasks(item[key], f"{name}/")
+            yield from _tasks(item[key], f"{name}/")
         if not nested and "hosts" not in item:
             yield name, item
 

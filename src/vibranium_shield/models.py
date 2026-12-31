@@ -6,7 +6,7 @@ import hashlib
 from enum import StrEnum
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
 
 class Severity(StrEnum):
@@ -80,6 +80,11 @@ class ScanResult(BaseModel):
     duration_ms: float
     findings: list[Finding]
     errors: list[ScanError] = []
+
+    @computed_field
+    @property
+    def counts_by_severity(self) -> dict[str, int]:
+        return self.counts()
 
     def counts(self) -> dict[str, int]:
         return {s.value: sum(f.severity == s for f in self.findings) for s in Severity}

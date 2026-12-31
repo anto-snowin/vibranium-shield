@@ -18,14 +18,14 @@ _KNOWN = re.compile(
 )
 _ASSIGNED = re.compile(
     r"""(?ix)
-    \b[\w.-]*(?:password|passwd|secret|token|api_?key|access_?key|private_?key|credentials?)
+    \b[\w.-]{0,64}(?:password|passwd|secret|token|api_?key|access_?key|private_?key|credentials?)
     ["']?\s*[:=]\s*
     (?: "(?P<dq>[^"\n]{4,})" | '(?P<sq>[^'\n]{4,})' | (?P<bare>[^\s"'#,{}\[\]]{4,}) )
     """
 )
 # Kubernetes env entries put the name and the value on separate lines.
 _ENV_PAIR = re.compile(
-    r"""(?ix) name:\s*["']?[\w-]*(?:password|passwd|secret|token|api_?key|access_?key|private_?key)["']?
+    r"""(?ix) name:\s*["']?[\w-]{0,64}(?:password|passwd|secret|token|api_?key|access_?key|private_?key)["']?
     \s*\n\s*value:\s*(?: "(?P<dq>[^"\n]+)" | '(?P<sq>[^'\n]+)' | (?P<bare>[^\s"'#]+) )"""
 )
 _REFERENCE = re.compile(r"\$\{|\$\(|\{\{|^\$|^(?:var|local|data|module|random_\w+|aws_\w+)\.|^<.*>$")

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibranium Shield</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 4v9c0 8-5 13-12 15C9 28 4 23 4 15V6z' fill='%235b45c9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <h1>Vibranium Shield</h1>
+  <nav aria-label="Views">
+    <button type="button" data-view="check" aria-current="page">Check files</button>
+    <button type="button" data-view="drift">Drift</button>
+    <button type="button" data-view="audit">Audit trail</button>
+  </nav>
+</header>
+
+<form id="login" hidden>
+  <label for="token">API token</label>
+  <input id="token" type="password" autocomplete="off" required>
+  <button class="primary">Connect</button>
+</form>
+
+<p id="message" role="alert" hidden></p>
+
+<main id="check">
+  <section class="input" aria-labelledby="files-title">
+    <h2 id="files-title">Files</h2>
+    <p class="hint">Terraform, Kubernetes, Dockerfile, Ansible or GitHub Actions. Paths matter: workflows must be under .github/workflows.</p>
+    <div class="row">
+      <button type="button" id="pick">Choose files</button>
+      <button type="button" id="pick-folder">Choose folder</button>
+      <button type="button" id="sample">Load a sample</button>
+      <input id="file-input" type="file" multiple hidden>
+      <input id="folder-input" type="file" webkitdirectory hidden>
+    </div>
+    <div class="row">
+      <select id="file-list" aria-label="File to edit"></select>
+      <button type="button" id="remove">Remove</button>
+    </div>
+    <label for="path">Path</label>
+    <input id="path" spellcheck="false">
+    <label for="content">Content</label>
+    <textarea id="content" spellcheck="false" rows="18"></textarea>
+    <label class="switch" id="llm-row"><input id="use-llm" type="checkbox"> <span id="llm-label"></span></label>
+    <div class="row">
+      <button type="button" class="primary" id="heal">Find and fix</button>
+      <button type="button" id="scan">Find only</button>
+      <button type="button" id="threats">Download threat model</button>
+    </div>
+  </section>
+  <section id="results" aria-live="polite" aria-label="Results">
+    <p class="empty">Add files or load the sample, then choose Find and fix. Your files are never changed: fixes appear here for you to review.</p>
+  </section>
+</main>
+
+<main id="drift" hidden>
+  <section class="wide">
+    <h2>Infrastructure drift</h2>
+    <p class="hint">Create a plan with <code>terraform plan -out plan.tfplan</code>, then <code>terraform show -json plan.tfplan &gt; plan.json</code>. Sensitive values are hidden.</p>
+    <button type="button" class="primary" id="pick-plan">Choose plan.json</button>
+    <input id="plan-input" type="file" accept=".json" hidden>
+    <div id="drift-results" aria-live="polite"></div>
+  </section>
+</main>
+
+<main id="audit" hidden>
+  <section class="wide">
+    <h2>Audit trail</h2>
+    <p id="chain"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Time</th><th>Target</th><th class="num">Found</th><th class="num">Patches</th><th class="num">Left</th><th>Run</th></tr></thead>
+      <tbody id="runs"></tbody>
+    </table></div>
+    <div id="run-detail" aria-live="polite"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
