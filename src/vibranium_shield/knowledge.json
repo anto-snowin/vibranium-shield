@@ -1,0 +1,242 @@
+[
+ {
+  "id": "nist-ac-3",
+  "title": "NIST SP 800-53 AC-3 Access Enforcement",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Enforce approved authorizations for access to information and system resources. Storage buckets, metadata services and data must refuse callers without an explicit grant; public access needs a documented reason."
+ },
+ {
+  "id": "nist-ac-6",
+  "title": "NIST SP 800-53 AC-6 Least Privilege",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Allow only the access a user or process needs for its task. Avoid wildcard IAM actions, privileged containers, root users, host mounts, broad workflow tokens and world-writable files."
+ },
+ {
+  "id": "nist-sc-7",
+  "title": "NIST SP 800-53 SC-7 Boundary Protection",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Monitor and control traffic at external and key internal boundaries. Deny by default, allow by exception. Restrict security group ingress, administrative ports, public databases and host networking."
+ },
+ {
+  "id": "nist-sc-28",
+  "title": "NIST SP 800-53 SC-28 Protection of Information at Rest",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Protect the confidentiality and integrity of stored information, usually with encryption of databases, volumes, snapshots and backups."
+ },
+ {
+  "id": "nist-sc-8",
+  "title": "NIST SP 800-53 SC-8 Transmission Confidentiality and Integrity",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Protect data in transit. Use TLS and verify certificates; a client that skips certificate validation accepts an attacker's server."
+ },
+ {
+  "id": "nist-sc-6",
+  "title": "NIST SP 800-53 SC-6 Resource Availability",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Protect availability by allocating resources by priority or quota. Set container memory and CPU limits so one workload cannot starve the others."
+ },
+ {
+  "id": "nist-ia-5",
+  "title": "NIST SP 800-53 IA-5 Authenticator Management",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Manage passwords, keys and tokens through their life cycle. Do not embed unencrypted static credentials in code, images, manifests, playbooks or logs. Rotate a credential once it is exposed."
+ },
+ {
+  "id": "nist-cm-2",
+  "title": "NIST SP 800-53 CM-2 Baseline Configuration",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Maintain a documented baseline under configuration control. Pin image tags and versions so a deployment is reproducible, and detect drift from the baseline."
+ },
+ {
+  "id": "nist-cm-7",
+  "title": "NIST SP 800-53 CM-7 Least Functionality",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Provide only essential capabilities. Prefer the simplest instruction, port, protocol or service that does the job."
+ },
+ {
+  "id": "nist-cm-14",
+  "title": "NIST SP 800-53 CM-14 Signed Components",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Prevent installation of components that have not been verified with a recognized signature. For CI actions, pinning to an immutable commit is a related integrity measure."
+ },
+ {
+  "id": "nist-si-7",
+  "title": "NIST SP 800-53 SI-7 Software, Firmware and Information Integrity",
+  "url": "https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home",
+  "text": "Detect unauthorized changes to software and information. Verify checksums or signatures before running downloaded scripts or untrusted code."
+ },
+ {
+  "id": "owasp-a01",
+  "title": "OWASP Top 10 2025 A01 Broken Access Control",
+  "url": "https://owasp.org/Top10/2025/",
+  "text": "Access control should deny by default. Public buckets, over-broad policies and permissive file modes let users act outside their intended permissions."
+ },
+ {
+  "id": "owasp-a02",
+  "title": "OWASP Top 10 2025 A02 Security Misconfiguration",
+  "url": "https://owasp.org/Top10/2025/",
+  "text": "Insecure defaults, open cloud storage, unneeded ports and missing hardening. Use a repeatable hardening process and check configuration automatically in every environment."
+ },
+ {
+  "id": "owasp-a03",
+  "title": "OWASP Top 10 2025 A03 Software Supply Chain Failures",
+  "url": "https://owasp.org/Top10/2025/",
+  "text": "Know and control the versions of every component, base image and build dependency. Avoid mutable references, and obtain components from trusted sources."
+ },
+ {
+  "id": "owasp-a04",
+  "title": "OWASP Top 10 2025 A04 Cryptographic Failures",
+  "url": "https://owasp.org/Top10/2025/",
+  "text": "Encrypt sensitive data at rest and in transit with current algorithms and proper key management. Enforce TLS certificate validation."
+ },
+ {
+  "id": "owasp-a05",
+  "title": "OWASP Top 10 2025 A05 Injection",
+  "url": "https://owasp.org/Top10/2025/",
+  "text": "Keep untrusted data separate from commands. Never expand attacker-controlled text into a shell script; pass it as an argument or environment variable and quote it."
+ },
+ {
+  "id": "owasp-a07",
+  "title": "OWASP Top 10 2025 A07 Authentication Failures",
+  "url": "https://owasp.org/Top10/2025/",
+  "text": "Do not ship default or hardcoded credentials. Store secrets in a vault and rotate them."
+ },
+ {
+  "id": "owasp-cicd-3",
+  "title": "OWASP CICD-SEC-3 Dependency Chain Abuse",
+  "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+  "text": "Pin packages and third-party components to verified versions or hashes, so a compromised upstream cannot change what the pipeline runs."
+ },
+ {
+  "id": "owasp-cicd-4",
+  "title": "OWASP CICD-SEC-4 Poisoned Pipeline Execution",
+  "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+  "text": "Do not run code or input from unreviewed pull requests in a pipeline that has secrets or write access. Separate untrusted builds from privileged jobs."
+ },
+ {
+  "id": "owasp-cicd-5",
+  "title": "OWASP CICD-SEC-5 Insufficient Pipeline-Based Access Controls",
+  "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+  "text": "Give each pipeline step only the permissions and secrets it needs. Set workflow token permissions explicitly."
+ },
+ {
+  "id": "owasp-cicd-6",
+  "title": "OWASP CICD-SEC-6 Insufficient Credential Hygiene",
+  "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+  "text": "Keep credentials out of code, image layers and console output. Scope, rotate and prefer temporary credentials."
+ },
+ {
+  "id": "owasp-cicd-9",
+  "title": "OWASP CICD-SEC-9 Improper Artifact Integrity Validation",
+  "url": "https://owasp.org/www-project-top-10-ci-cd-security-risks/",
+  "text": "Validate the integrity of resources fetched during a build, with checksums or signatures, before using them."
+ },
+ {
+  "id": "owasp-k01",
+  "title": "OWASP Kubernetes Top 10 2022 K01 Insecure Workload Configurations",
+  "url": "https://owasp.org/www-project-kubernetes-top-ten/",
+  "text": "Run containers as non-root, without privilege escalation, privileged mode or host access, with resource limits. Enforce it with admission policy."
+ },
+ {
+  "id": "owasp-k08",
+  "title": "OWASP Kubernetes Top 10 2022 K08 Secrets Management Failures",
+  "url": "https://owasp.org/www-project-kubernetes-top-ten/",
+  "text": "Keep secrets out of manifests. Use Secret references or an external store, encrypt secrets at rest and limit who can read them."
+ },
+ {
+  "id": "owasp-docker",
+  "title": "OWASP Docker Security Cheat Sheet",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+  "text": "Set a non-root USER, prefer COPY over ADD, never put secrets in ENV, ARG or image layers, and do not expose the Docker socket."
+ },
+ {
+  "id": "sonar-tf-s6321",
+  "title": "Sonar terraform:S6321 Administration services access should be restricted to specific IP addresses",
+  "url": "https://rules.sonarsource.com/terraform/RSPEC-6321/",
+  "text": "Restrict SSH and RDP ingress to trusted address ranges instead of 0.0.0.0/0."
+ },
+ {
+  "id": "sonar-tf-s6265",
+  "title": "Sonar terraform:S6265 Granting access to S3 buckets to all or authenticated users",
+  "url": "https://rules.sonarsource.com/terraform/RSPEC-6265/",
+  "text": "Predefined ACLs such as public-read expose bucket contents. Use private access."
+ },
+ {
+  "id": "sonar-tf-s6281",
+  "title": "Sonar terraform:S6281 Allowing public ACLs or policies on a S3 bucket",
+  "url": "https://rules.sonarsource.com/terraform/RSPEC-6281/",
+  "text": "Turn on block_public_acls, block_public_policy, ignore_public_acls and restrict_public_buckets."
+ },
+ {
+  "id": "sonar-tf-s6303",
+  "title": "Sonar terraform:S6303 Using unencrypted RDS DB resources",
+  "url": "https://rules.sonarsource.com/terraform/RSPEC-6303/",
+  "text": "Set storage_encrypted to true on RDS instances and clusters."
+ },
+ {
+  "id": "sonar-tf-s6275",
+  "title": "Sonar terraform:S6275 Using unencrypted EBS volumes",
+  "url": "https://rules.sonarsource.com/terraform/RSPEC-6275/",
+  "text": "Set encrypted to true on EBS volumes."
+ },
+ {
+  "id": "sonar-tf-s6329",
+  "title": "Sonar terraform:S6329 Allowing public network access to cloud resources",
+  "url": "https://rules.sonarsource.com/terraform/RSPEC-6329/",
+  "text": "Avoid public addresses for databases and other cloud resources. Set publicly_accessible to false."
+ },
+ {
+  "id": "sonar-tf-s6302",
+  "title": "Sonar terraform:S6302 Policies granting all privileges",
+  "url": "https://rules.sonarsource.com/terraform/RSPEC-6302/",
+  "text": "Do not use a wildcard action in an Allow statement. List the needed permissions."
+ },
+ {
+  "id": "sonar-k8s-s6428",
+  "title": "Sonar kubernetes:S6428 Running containers in privileged mode",
+  "url": "https://rules.sonarsource.com/kubernetes/RSPEC-6428/",
+  "text": "Do not set privileged to true; it removes most container isolation."
+ },
+ {
+  "id": "sonar-k8s-s6430",
+  "title": "Sonar kubernetes:S6430 Allowing process privilege escalation",
+  "url": "https://rules.sonarsource.com/kubernetes/RSPEC-6430/",
+  "text": "Set allowPrivilegeEscalation to false so a process cannot gain more privileges than its parent."
+ },
+ {
+  "id": "sonar-k8s-s6431",
+  "title": "Sonar kubernetes:S6431 Using host operating system namespaces",
+  "url": "https://rules.sonarsource.com/kubernetes/RSPEC-6431/",
+  "text": "Avoid hostPID, hostIPC and hostNetwork."
+ },
+ {
+  "id": "sonar-k8s-s6596",
+  "title": "Sonar kubernetes:S6596 Specific version tag for image should be used",
+  "url": "https://rules.sonarsource.com/kubernetes/RSPEC-6596/",
+  "text": "Avoid latest or missing tags; name a specific version."
+ },
+ {
+  "id": "sonar-k8s-s6864",
+  "title": "Sonar kubernetes:S6864 Memory limits should be enforced",
+  "url": "https://rules.sonarsource.com/kubernetes/RSPEC-6864/",
+  "text": "Set resources.limits.memory on every container."
+ },
+ {
+  "id": "sonar-docker-s6471",
+  "title": "Sonar docker:S6471 Running containers as a privileged user",
+  "url": "https://rules.sonarsource.com/docker/RSPEC-6471/",
+  "text": "Switch to a non-root user with USER in the final stage."
+ },
+ {
+  "id": "sonar-docker-s6472",
+  "title": "Sonar docker:S6472 Using ENV or ARG to handle secrets",
+  "url": "https://rules.sonarsource.com/docker/RSPEC-6472/",
+  "text": "Values in ENV and ARG stay in the image. Use RUN --mount=type=secret."
+ },
+ {
+  "id": "sonar-docker-s6596",
+  "title": "Sonar docker:S6596 Specific version tag for image should be used",
+  "url": "https://rules.sonarsource.com/docker/RSPEC-6596/",
+  "text": "Avoid latest or missing tags on base images."
+ }
+]

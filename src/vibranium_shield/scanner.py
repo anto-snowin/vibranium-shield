@@ -30,6 +30,20 @@ def kind_of(path: str) -> str | None:
     return None
 
 
+def normalize(files: dict[str, str]) -> dict[str, str]:
+    """Use LF line endings everywhere. write_back restores CRLF where a file had it."""
+    return {path: text.replace("\r\n", "\n") for path, text in files.items()}
+
+
+def write_back(root: Path, files: dict[str, str]) -> None:
+    base = root.resolve()
+    base = base.parent if base.is_file() else base
+    for rel, text in files.items():
+        path = base / rel
+        crlf = b"\r\n" in path.read_bytes()
+        path.write_bytes((text.replace("\n", "\r\n") if crlf else text).encode())
+
+
 def collect(root: Path) -> tuple[dict[str, str], list[ScanError]]:
     """Read every supported file under root, keyed by its POSIX path relative to root."""
     root = root.resolve()
@@ -53,12 +67,13 @@ def collect(root: Path) -> tuple[dict[str, str], list[ScanError]]:
             files[rel] = path.read_bytes().decode("utf-8")
         except (OSError, ValueError) as e:
             errors.append(ScanError(file=rel, message=str(e)))
-    return files, errors
+    return normalize(files), errors
 
 
 def scan_files(files: dict[str, str]) -> ScanResult:
     """Check in-memory files. A file that cannot be parsed is reported in errors, not dropped."""
     started = time.perf_counter()
+    files = normalize(files)
     findings: list[Finding] = []
     errors: list[ScanError] = []
     modules: dict[str, dict[str, str]] = defaultdict(dict)
