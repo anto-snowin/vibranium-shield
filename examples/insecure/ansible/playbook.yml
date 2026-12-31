@@ -1,0 +1,20 @@
+# Deliberately insecure. Used by the tests and the demo.
+- name: Set up web servers
+  hosts: web
+  vars:
+    db_password: example-not-a-real-password
+  tasks:
+    - name: Download package
+      ansible.builtin.get_url:
+        url: https://example.com/app.tar.gz
+        dest: /opt/app.tar.gz
+        validate_certs: false
+    - name: Write config
+      ansible.builtin.template:
+        src: app.conf.j2
+        dest: /etc/app.conf
+        mode: "0777"
+    - name: Create database user
+      community.postgresql.postgresql_user:
+        name: app
+        password: "{{ db_password }}"

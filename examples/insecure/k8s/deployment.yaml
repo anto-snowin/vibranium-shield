@@ -1,0 +1,35 @@
+# Deliberately insecure. Used by the tests and the demo.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: orders}
+  template:
+    metadata:
+      labels: {app: orders}
+    spec:
+      hostNetwork: true
+      containers:
+        - name: api
+          image: example/orders:latest # floating tag
+          securityContext:
+            privileged: true
+          env:
+            - name: DB_PASSWORD
+              value: "example-not-a-real-password"
+      volumes:
+        - name: docker
+          hostPath:
+            path: /var/run/docker.sock
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders
+spec:
+  selector: {app: orders}
+  ports:
+    - port: 80

@@ -1,0 +1,13 @@
+# Deliberately insecure. Used by the tests and the demo. GitHub does not run it from this folder.
+name: PR
+on:
+  pull_request_target:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: example-org/lint-action@v1
+      - run: echo "Checking ${{ github.event.pull_request.title }}"
